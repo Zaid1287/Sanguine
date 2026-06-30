@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SANGUINE — A Study in Red</title>
+<meta name="description" content="An interactive study in four colours: Cotton, Cherry Red, Maroon, Noir Black." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader__inner">
+      <div class="loader__word">SANGUINE</div>
+      <div class="loader__bar"><span id="loaderFill"></span></div>
+      <div class="loader__pct" id="loaderPct">0</div>
+    </div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Film grain -->
+  <div class="grain"></div>
+
+  <!-- WebGL canvas -->
+  <canvas id="webgl"></canvas>
+
+  <!-- Nav -->
+  <header class="nav">
+    <a href="#top" class="nav__brand" data-cursor>SANGUINE</a>
+    <nav class="nav__links">
+      <a href="#study" data-cursor>Study</a>
+      <a href="#palette" data-cursor>Palette</a>
+      <a href="#close" data-cursor>Close</a>
+    </nav>
+  </header>
+
+  <!-- Scrollable content -->
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__eyebrow reveal">FOUR COLOURS · ONE MOOD</div>
+      <h1 class="hero__title">
+        <span class="line"><span class="reveal-y">A study</span></span>
+        <span class="line"><span class="reveal-y">in <em>red</em></span></span>
+      </h1>
+      <p class="hero__sub reveal">Drag to turn it. Scroll to fall through it.</p>
+      <div class="hero__scroll reveal"><span></span>scroll</div>
+    </section>
+
+    <!-- STUDY -->
+    <section class="study" id="study">
+      <div class="study__index reveal">01 — THE OBJECT</div>
+      <h2 class="study__head">
+        <span class="reveal-y">Colour is not seen.</span>
+        <span class="reveal-y">It is <em>felt</em>.</span>
+      </h2>
+      <p class="study__body reveal">
+        A single form, breathing in the dark. Its skin is noise; its glow is
+        cherry. The deeper the maroon, the heavier the silence. Cotton is the
+        only light that escapes.
+      </p>
+    </section>
+
+    <!-- PALETTE -->
+    <section class="palette" id="palette">
+      <div class="palette__index reveal">02 — THE PALETTE</div>
+      <p class="palette__hint reveal">Hover a swatch — the object takes its colour.</p>
+      <div class="swatches">
+        <button class="swatch" data-cursor data-color="#810100" data-name="Cherry Red" data-hex="#810100" style="--c:#810100">
+          <span class="swatch__name">Cherry Red</span>
+          <span class="swatch__hex">#810100</span>
+        </button>
+        <button class="swatch" data-cursor data-color="#630102" data-name="Maroon" data-hex="#630102" style="--c:#630102">
+          <span class="swatch__name">Maroon</span>
+          <span class="swatch__hex">#630102</span>
+        </button>
+        <button class="swatch swatch--light" data-cursor data-color="#EDEBDE" data-name="Cotton" data-hex="#EDEBDE" style="--c:#EDEBDE">
+          <span class="swatch__name">Cotton</span>
+          <span class="swatch__hex">#EDEBDE</span>
+        </button>
+        <button class="swatch" data-cursor data-color="#1B1716" data-name="Noir Black" data-hex="#1B1716" style="--c:#1B1716">
+          <span class="swatch__name">Noir Black</span>
+          <span class="swatch__hex">#1B1716</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CLOSE -->
+    <section class="close" id="close">
+      <h2 class="close__head">
+        <span class="reveal-y">Red is</span>
+        <span class="reveal-y">the loudest</span>
+        <span class="reveal-y"><em>silence.</em></span>
+      </h2>
+      <a class="close__cta" href="#top" data-cursor data-magnetic>
+        <span>Back to the top</span>
+      </a>
+      <footer class="foot reveal">
+        <span>SANGUINE</span>
+        <span>Cotton · Cherry · Maroon · Noir</span>
+        <span>2026</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Libs -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
